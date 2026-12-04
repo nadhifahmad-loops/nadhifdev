@@ -169,6 +169,8 @@
         <button class="filter-btn" data-filter="umkm">UMKM</button>
         <button class="filter-btn" data-filter="klinik">Klinik</button>
         <button class="filter-btn" data-filter="laundry">Laundry</button>
+        <button class="filter-btn" data-filter="travel">Travel</button>
+        <button class="filter-btn" data-filter="souvenir">Souvenir</button>
       </div>
       <div class="portfolio-grid" id="portfolioGrid">
         <!-- Client Projects -->
@@ -189,6 +191,61 @@
                 <span class="tag">Booking</span>
               </div>
               <a href="https://themafiabarbershop.com" target="_blank" rel="noopener" class="portfolio-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-card reveal" data-category="travel" data-gallery="images/mafia_travel1.png|images/mafia_travel2.png|images/mafia_travel3.png|images/mafia_travel4.png|images/mafia_travel5.png" data-gallery-title="Mafia Travel">
+          <div class="portfolio-img">
+            <img src="images/mafia_travel1.png" alt="Mafia Travel" loading="lazy" />
+            <span class="portfolio-badge">Client Project</span>
+            <button type="button" class="portfolio-gallery-btn" onclick="openGallery(this)" aria-label="Lihat galeri Mafia Travel">
+              <i class="fa-solid fa-images"></i>
+              <span>5 Foto</span>
+            </button>
+          </div>
+          <div class="portfolio-info">
+            <h3>Mafia Travel</h3>
+            <div class="portfolio-desc-wrap">
+              <p class="portfolio-desc">Website travel dengan katalog paket perjalanan dan destinasi yang datanya terhubung melalui API, serta pembayaran online terintegrasi Midtrans.</p>
+              <button class="portfolio-more" onclick="toggleDesc(this)">Selengkapnya</button>
+            </div>
+            <div class="portfolio-bottom">
+              <div class="portfolio-tags">
+                <span class="tag">Travel</span>
+                <span class="tag">API</span>
+                <span class="tag">Midtrans</span>
+              </div>
+              <a href="https://travel.themafiabarbershop.com/" target="_blank" rel="noopener" class="portfolio-link">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-card reveal" data-category="souvenir" data-gallery="images/souvernirmu.idn1.png|images/souvernirmu.idn2.png|images/souvernirmu.idn3.png" data-gallery-title="SOUVENIRMU.IDN">
+          <div class="portfolio-img">
+            <img src="images/souvernirmu.idn1.png" alt="SOUVENIRMU.IDN" loading="lazy" />
+            <span class="portfolio-badge">Client Project</span>
+            <button type="button" class="portfolio-gallery-btn" onclick="openGallery(this)" aria-label="Lihat galeri SOUVENIRMU.IDN">
+              <i class="fa-solid fa-images"></i>
+              <span>3 Foto</span>
+            </button>
+          </div>
+          <div class="portfolio-info">
+            <h3>SOUVENIRMU.IDN</h3>
+            <div class="portfolio-desc-wrap">
+              <p class="portfolio-desc">Website katalog untuk buket, mahar &amp; hantaran, souvenir acara, dan custom gift dengan konsultasi serta pemesanan langsung melalui WhatsApp.</p>
+              <button class="portfolio-more" onclick="toggleDesc(this)">Selengkapnya</button>
+            </div>
+            <div class="portfolio-bottom">
+              <div class="portfolio-tags">
+                <span class="tag">Souvenir</span>
+                <span class="tag">Katalog</span>
+              </div>
+              <a href="https://souvenirmuidn.vercel.app/" target="_blank" rel="noopener" class="portfolio-link">
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </a>
             </div>
@@ -802,6 +859,32 @@
         <svg class="wa-morph-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </div>
     </button>
+  </div>
+
+  <!-- Gallery Modal -->
+  <div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryTitle" aria-hidden="true">
+    <div class="gallery-modal-backdrop" data-gallery-close></div>
+    <div class="gallery-modal-dialog">
+      <div class="gallery-modal-header">
+        <h3 id="galleryTitle">Galeri Proyek</h3>
+        <div class="gallery-modal-meta">
+          <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+          <button type="button" class="gallery-close" id="galleryClose" aria-label="Tutup galeri">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="gallery-stage">
+        <button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Foto sebelumnya">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <img class="gallery-image" id="galleryImage" alt="" />
+        <button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="Foto berikutnya">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
   </div>
 
   <script src="script.js"></script>

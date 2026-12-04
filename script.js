@@ -288,6 +288,107 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ============ PORTFOLIO GALLERY MODAL ============
+  const galleryModal = document.getElementById('galleryModal');
+
+  if (galleryModal) {
+    const galleryTitleEl = document.getElementById('galleryTitle');
+    const galleryImage = document.getElementById('galleryImage');
+    const galleryCounter = document.getElementById('galleryCounter');
+    const galleryThumbs = document.getElementById('galleryThumbs');
+    const galleryPrev = document.getElementById('galleryPrev');
+    const galleryNext = document.getElementById('galleryNext');
+    const galleryClose = document.getElementById('galleryClose');
+
+    let galleryImages = [];
+    let galleryIndex = 0;
+    let galleryTrigger = null;
+    let galleryTitle = '';
+
+    function updateGallery() {
+      galleryImage.src = galleryImages[galleryIndex];
+      galleryImage.alt = `${galleryTitle} — screenshot ${galleryIndex + 1}`;
+      galleryCounter.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
+
+      galleryThumbs.querySelectorAll('button').forEach((thumb, i) => {
+        thumb.classList.toggle('active', i === galleryIndex);
+      });
+
+      const hasMultiple = galleryImages.length > 1;
+      galleryPrev.style.display = hasMultiple ? '' : 'none';
+      galleryNext.style.display = hasMultiple ? '' : 'none';
+    }
+
+    function moveGallery(step) {
+      if (galleryImages.length < 2) return;
+      galleryIndex = (galleryIndex + step + galleryImages.length) % galleryImages.length;
+      updateGallery();
+    }
+
+    window.openGallery = function(btn) {
+      const card = btn.closest('.portfolio-card');
+      if (!card) return;
+
+      galleryImages = (card.dataset.gallery || '').split('|').filter(Boolean);
+      if (!galleryImages.length) return;
+
+      galleryTitle = card.dataset.galleryTitle || card.querySelector('h3')?.textContent || 'Galeri Proyek';
+      galleryIndex = 0;
+      galleryTrigger = btn;
+
+      galleryTitleEl.textContent = galleryTitle;
+      galleryThumbs.innerHTML = '';
+
+      galleryImages.forEach((src, i) => {
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.setAttribute('aria-label', `Lihat ${galleryTitle} foto ${i + 1}`);
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        img.loading = 'lazy';
+
+        thumb.appendChild(img);
+        thumb.addEventListener('click', () => {
+          galleryIndex = i;
+          updateGallery();
+        });
+
+        galleryThumbs.appendChild(thumb);
+      });
+
+      updateGallery();
+      galleryModal.classList.add('active');
+      galleryModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('gallery-open');
+      galleryClose.focus();
+    };
+
+    function closeGallery() {
+      galleryModal.classList.remove('active');
+      galleryModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('gallery-open');
+
+      if (galleryTrigger) {
+        galleryTrigger.focus();
+      }
+    }
+
+    galleryClose.addEventListener('click', closeGallery);
+    galleryModal.querySelector('[data-gallery-close]').addEventListener('click', closeGallery);
+    galleryPrev.addEventListener('click', () => moveGallery(-1));
+    galleryNext.addEventListener('click', () => moveGallery(1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!galleryModal.classList.contains('active')) return;
+
+      if (e.key === 'Escape') closeGallery();
+      if (e.key === 'ArrowLeft') moveGallery(-1);
+      if (e.key === 'ArrowRight') moveGallery(1);
+    });
+  }
+
   // ============ SCROLL REVEAL ============
   const revealElements = document.querySelectorAll('.reveal');
 
